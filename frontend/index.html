@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe — Meet the version of you who already made it.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">FutureMe</a>
+            <div class="nav-links">
+                <a href="#how-it-works">How it works</a>
+                <a href="#create">Create</a>
+                <a href="#chat" id="navChatLink" style="display: none;">Chat</a>
+                <a href="#ai-hacks">AI Hack</a>
+                <a href="#create" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">Start Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="reveal" style="padding-top: 180px;">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="pill-label">Built in Varun’s Founder Labs</div>
+                <h1>Meet the version of you who <span class="gradient-text">already made it.</span></h1>
+                <p>FutureMe helps you reflect, plan, and receive advice from the person you are becoming.</p>
+                <div class="hero-cta">
+                    <a href="#create" class="btn btn-primary">Create My FutureMe</a>
+                    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <div class="glass-card">
+                    <div class="card-header-status">
+                        <span class="status-dot">Live Link Established</span>
+                        <span style="font-size: 12px; color: var(--text-tertiary);">AI Engine v2.5</span>
+                    </div>
+                    <h3>Message from Future You</h3>
+                    <p>“You are closer than you think. But your current habits need to match your future identity.”</p>
+                    <div class="card-footer-meta">
+                        FutureMe generated • 4 seconds ago
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="reveal">
+        <div class="section-header">
+            <div class="pill-label">AI Reflection</div>
+            <h2>Designed for deep structural alignment.</h2>
+            <p>FutureMe bypasses surface thoughts to reconnect you with your strategic timeline.</p>
+        </div>
+        <div class="hook-grid">
+            <div class="hook-card">
+                <div class="icon-wrapper">🎯</div>
+                <h4>Your goals</h4>
+                <p>Tell FutureMe what you want to become. Quantify the vision clearly without artificial modesty.</p>
+            </div>
+            <div class="hook-card">
+                <div class="icon-wrapper">🛑</div>
+                <h4>Your fears</h4>
+                <p>Be honest about what is stopping you. Lay out the internal friction point or narrative block holding you back.</p>
+            </div>
+            <div class="hook-card">
+                <div class="icon-wrapper">⚡</div>
+                <h4>Your next move</h4>
+                <p>Get a clear message from your future self. Pure, actionable clarity unburdened by everyday chaos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="create" class="reveal">
+        <div class="section-header">
+            <div class="pill-label">Personal Growth Engine</div>
+            <h2>Initialize Identity Synthesis</h2>
+            <p>Provide the foundational coordinates of your current paradigm to build a highly precise architectural model of your future self.</p>
+        </div>
+        <div class="app-container">
+            <div class="glowing-wrapper">
+                <div class="app-card">
+                    <form id="futureMeForm" onsubmit="generateFutureMe(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="userName">Your Name</label>
+                                <input type="text" id="userName" placeholder="e.g. Varun" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userAge">Your Current Age</label>
+                                <input type="number" id="userAge" placeholder="e.g. 23" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="userGoal">Your Dream / Key North Star Goal</label>
+                                <input type="text" id="userGoal" placeholder="e.g. build a successful AI startup" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="userStruggle">What are you struggling with right now?</label>
+                                <textarea id="userStruggle" placeholder="e.g. Lack of consistency and overthinking decisions daily" required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="userTimeline">Where do you want to be in exactly 1 year?</label>
+                                <input type="text" id="userTimeline" placeholder="e.g. Running a profitable AI company" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="userTone">Choose your FutureMe Tone Profile</label>
+                                <select id="userTone" required>
+                                    <option value="Motivational">Motivational (Inspiring, Visionary, High-Energy)</option>
+                                    <option value="Brutally Honest" selected>Brutally Honest (No Excuses, High Accountability, Direct)</option>
+                                    <option value="Calm Mentor">Calm Mentor (Wise, Stoic, Deep Perspective)</option>
+                                    <option value="CEO Mode">CEO Mode (Hyper-Strategic, Execution-Focused, Metrics-Oriented)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" id="submitFormBtn" class="btn btn-primary btn-glow" style="width: 100%;">Generate My FutureMe</button>
+                        
+                        <div id="errorState" class="error-msg">⚠️ Please fill out all configuration coordinates accurately before initializing template.</div>
+                    </form>
+
+                    <div id="loadingState" class="loading-state">
+                        <div class="spinner"></div>
+                        <p id="loadingText">Creating your future identity...</p>
+                    </div>
+
+                    <div id="resultState" class="result-container">
+                        <div class="result-header">
+                            <span>●</span> Quantum Mirror Output Response
+                        </div>
+                        <h4 style="font-size: 18px; margin-bottom: 12px;" class="accent-gradient-text">Message from your FutureMe</h4>
+                        <div id="dynamicMessage" class="result-msg"></div>
+                        
+                        <div class="result-blocks-grid">
+                            <div class="result-block">
+                                <h5>Your Future Identity</h5>
+                                <p id="dynamicIdentity"></p>
+                            </div>
+                            <div class="result-block">
+                                <h5>Your Next 3 Moves</h5>
+                                <ul id="dynamicMoves"></ul>
+                            </div>
+                            <div class="result-block">
+                                <h5>One Habit to Start Today</h5>
+                                <p id="dynamicHabit"></p>
+                            </div>
+                            <div class="result-block warning-block">
+                                <h5>FutureMe Warning</h5>
+                                <p id="dynamicWarning"></p>
+                            </div>
+                            <div class="result-block mantra-block">
+                                <h5>Daily Mantra</h5>
+                                <p id="dynamicMantra"></p>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button onclick="copyResultToClipboard()" class="btn btn-secondary">Copy Result</button>
+                            <button onclick="regenerateFutureMe()" class="btn btn-secondary">Regenerate</button>
+                            <button onclick="scrollToChat()" class="btn btn-primary btn-glow">Start Chat with FutureMe</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat" class="reveal" style="display: none;">
+        <div class="section-header">
+            <div class="pill-label">Temporal Link Active</div>
+            <h2>Ask your future self anything.</h2>
+            <p>Direct communication interface across structural timelines.</p>
+        </div>
+        <div class="chat-wrapper">
+            <div class="chat-header" id="chatHeader">Temporal Session: 0.0.0.0</div>
+            <div class="chat-body" id="chatBody">
+                <!-- Bubbles appended dynamically -->
+            </div>
+            <form id="chatInputForm" onsubmit="sendChatMessage(event)" class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask your FutureMe anything..." required autocomplete="off">
+                <button type="submit" class="btn-send" id="chatSendBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section id="ai-hacks" class="reveal">
+        <div class="hack-panel">
+            <div class="pill-label" style="background: rgba(94, 92, 230, 0.1); border-color: rgba(94, 92, 230, 0.3);">Founder Lab AI Hack</div>
+            <h3 style="font-size: 32px; font-weight: 700; margin-bottom: 16px;">Advanced Prompt Frameworks</h3>
+            <p style="color: var(--text-secondary); max-width: 600px; margin-bottom: 40px;">Maximize cognitive output during live creation sprints using these structural engineering hacks.</p>
+            <div class="hack-grid">
+                <div class="hack-box">
+                    <h5>Identity Prompting</h5>
+                    <p>Don’t ask AI generic tactical steps. Instruct it specifically to parse instructions as the future version of you who already mastered the domain constraint.</p>
+                </div>
+                <div class="hack-box">
+                    <h5>Constraint Prompting</h5>
+                    <p>Force realism by configuring hyper-strict limitations around capital, execution hours, focus fields, and immediate network limits.</p>
+                </div>
+                <div class="hack-box">
+                    <h5>Reverse Fear Prompting</h5>
+                    <p>Invert regular logic loops. Ask your agentic mirror to reverse engineer your current path and flag the exact point of system collapse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal dopamine-section">
+        <h2>You did not just build a page.<br><span class="accent-gradient-text">You built a mirror.</span></h2>
+        <p>FutureMe turns AI from a tool into a deeply personal growth experience.</p>
+        <button onclick="triggerShare()" class="btn btn-primary btn-glow">Share My FutureMe</button>
+    </section>
+
+    <div id="toastNotification" class="toast">
+        <span id="toastIcon" style="color: #5e5ce6;">✓</span> <span id="toastMessage">Your FutureMe moment is ready to share.</span>
+    </div>
+
+    <footer>
+        <p>Varun’s Founder Labs • FutureMe Live Build</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
